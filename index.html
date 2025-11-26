@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda IA Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              heading: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              bg: {
+                primary: 'var(--bg-primary)',
+                secondary: 'var(--bg-secondary)',
+                tertiary: 'var(--bg-tertiary)',
+              },
+              text: {
+                primary: 'var(--text-primary)',
+                secondary: 'var(--text-secondary)',
+              },
+              accent: {
+                primary: 'var(--accent-primary)',
+                danger: 'var(--accent-danger)',
+                success: 'var(--accent-success)',
+                warning: 'var(--accent-warning)',
+              }
+            },
+            animation: {
+              'blob': 'blob 7s infinite',
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'slide-up': 'slideUp 0.4s ease-out forwards',
+            },
+            keyframes: {
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --transition-speed: 0.3s;
+      }
+      
+      /* THEMES */
+      
+      /* Default (Dark) */
+      body, body.dark {
+        --bg-primary: #020617; 
+        --bg-secondary: #0f172a;
+        --bg-tertiary: #1e293b;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --border-color: rgba(255, 255, 255, 0.08);
+        --accent-primary: #3b82f6;
+        --accent-glow: rgba(59, 130, 246, 0.6);
+        --accent-danger: #ef4444;
+        --accent-success: #10b981;
+        --accent-warning: #f59e0b;
+        
+        background-color: var(--bg-primary);
+        background-image: 
+          radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.08), transparent 25%), 
+          radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08), transparent 25%);
+        background-attachment: fixed;
+      }
+
+      /* Midnight Theme (OLED) */
+      body.midnight {
+        --bg-primary: #000000;
+        --bg-secondary: #0a0a0a;
+        --bg-tertiary: #171717;
+        --text-primary: #ededed;
+        --text-secondary: #a1a1aa;
+        --border-color: #262626;
+        --accent-primary: #6366f1;
+        --accent-glow: rgba(99, 102, 241, 0.5);
+        --accent-danger: #ef4444;
+        --accent-success: #22c55e;
+        --accent-warning: #eab308;
+        
+        background-color: #000000;
+        background-image: none;
+      }
+
+      /* Light Theme */
+      body.light {
+        --bg-primary: #f8fafc;
+        --bg-secondary: #ffffff;
+        --bg-tertiary: #f1f5f9;
+        --text-primary: #0f172a;
+        --text-secondary: #64748b;
+        --border-color: rgba(0, 0, 0, 0.1);
+        --accent-primary: #2563eb;
+        --accent-glow: rgba(37, 99, 235, 0.4);
+        --accent-danger: #dc2626;
+        --accent-success: #16a34a;
+        --accent-warning: #d97706;
+        
+        background-color: #f1f5f9;
+        background-image: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      }
+
+      /* Enhanced Glassmorphism */
+      .glass {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border-color);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      }
+      
+      body.light .glass {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Hover Glass Effect */
+      .glass-hover:hover {
+        background: var(--bg-tertiary);
+        border-color: var(--accent-primary);
+        transform: translateY(-2px);
+      }
+
+      /* NEON BUTTONS */
+      .btn-glow {
+        background: linear-gradient(135deg, var(--accent-primary), #2563eb);
+        color: white;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 0 15px var(--accent-glow);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .btn-glow:hover {
+        box-shadow: 0 0 25px var(--accent-glow);
+        transform: translateY(-2px) scale(1.02);
+      }
+      
+      .btn-glow:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--bg-tertiary);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-primary);
+      }
+      
+      /* Input styles */
+      input, select, textarea {
+        background-color: var(--bg-primary) !important;
+        border-color: var(--border-color) !important;
+        color: var(--text-primary) !important;
+      }
+      
+      body.light input, body.light select, body.light textarea {
+        background-color: #ffffff !important;
+      }
+
+      input:focus, select:focus, textarea:focus {
+        border-color: var(--accent-primary) !important;
+        box-shadow: 0 0 0 2px var(--accent-glow) !important;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "dexie-react-hooks": "https://aistudiocdn.com/dexie-react-hooks@^4.2.0",
+    "dexie": "https://aistudiocdn.com/dexie@^4.2.1",
+    "marked": "https://aistudiocdn.com/marked@12.0.0",
+    "katex": "https://aistudiocdn.com/katex@0.16.9/dist/katex.mjs"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
+    

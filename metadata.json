@@ -1,0 +1,7 @@
+{
+  "name": "Agenda IA React",
+  "description": "A comprehensive AI-powered student agenda application built with React, TypeScript, and Gemini.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
